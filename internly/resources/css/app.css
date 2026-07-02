@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   THEME VARIABLES
+   =============================== */
+:root {
+  --pear: #CBD83B;
+  --indigo: #A88AED;
+  --ivory: #FFFFEC;
+
+  --glass-bg: rgba(255, 255, 236, 0.6);
+  --glass-bg-soft: rgba(255, 255, 236, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.45);
+
+  --text-dark: #2e2e2e;
+  --text-muted: #6b6b6b;
+}
+
+/* ===============================
+   BASE STYLES
+   =============================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(168, 138, 237, 0.35),
+      rgba(203, 216, 59, 0.35)
+    );
+  min-height: 100vh;
+}
+
+
+/* ===============================
+   TYPOGRAPHY
+   =============================== */
+.app-title {
+  font-family: 'Pacifico', cursive;
+  color: var(--indigo);
+}
+
+.app-logo-title {
+  font-family: 'Pacifico', cursive;
+  color: black;
+  letter-spacing: 2px;
+  font-weight: 600;
+
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ===============================
+   GLASSMORPHISM COMPONENTS
+   =============================== */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.glass-soft {
+  background: var(--glass-bg-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+
+/* ===============================
+   SUMMARY CARDS
+   =============================== */
+.summary-income {
+  border-left: 6px solid var(--pear);
+}
+
+.summary-expense {
+  border-left: 6px solid var(--indigo);
+}
+
+/* ===============================
+   FORM ELEMENTS
+   =============================== */
+input,
+select {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-family: 'Poppins', sans-serif;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px rgba(168, 138, 237, 0.25);
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+.btn-primary {
+  background-color: var(--indigo);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--pear);
+  color: #2e2e2e;
+}
+
+.btn-primary,
+.btn-secondary {
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================
+   EXPENSE LIST ITEMS
+   =============================== */
+.expense-item {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
