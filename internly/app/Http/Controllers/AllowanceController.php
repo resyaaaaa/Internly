@@ -1,11 +1,9 @@
 <?php
 
-use App\Http\Controllers\Controller;
+namespace App\Http\Controllers;
 
 use App\Models\Allowance;
 use App\Models\User;
-
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class AllowanceController extends Controller

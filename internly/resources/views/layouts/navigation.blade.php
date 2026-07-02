@@ -38,9 +38,6 @@
                         <x-nav-link :href="route('task-progress.index')">
                             Task Progress
                         </x-nav-link>
-                        <x-nav-link :href="route('allowances.index')">
-                            Allowance Record
-                        </x-nav-link>
                         <x-nav-link :href="route('logbooks.index')">
                             Logbook Submission
                         </x-nav-link>
