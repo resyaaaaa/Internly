@@ -62,12 +62,12 @@ class User extends Authenticatable
 
     public function supervisedTasks()
     {
-        return $this->hasOne(Task::class, 'supervisor_id');
+        return $this->hasMany(Task::class, 'supervisor_id');
     }
 
-    public function assignedTasks()
+    public function tasks()
     {
-        return $this->hasMany(TaskAssignment::class, 'intern_id');
+        return $this->hasMany(Task::class, 'intern_id');
     }
 
     public function logbooks()
@@ -78,5 +78,9 @@ class User extends Authenticatable
     public function allowances()
     {
         return $this->hasMany(Allowance::class, 'intern_id');
+    }
+    public function supervisedAllowances()
+    {
+        return $this->hasMany(Allowance::class, 'supervisor_id');
     }
 }

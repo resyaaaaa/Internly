@@ -12,7 +12,7 @@ class AllowanceController extends Controller
     public function index()
     {
         $allowances = Allowance::where('supervisor_id', auth()->id())
-        ->orderBy('date', 'desc')
+        ->orderBy('month', 'desc')
         ->paginate(5);
         return view('allowances.index', compact('allowances'));
     }
@@ -20,7 +20,7 @@ class AllowanceController extends Controller
     // Create
     public function create()
     {
-        $interns = User::where('role', 'intern')->get();
+        $interns = User::where('role', 'intern')->orderBy('name')->get();
         return view('allowances.create', compact('interns'));
     }
 
@@ -35,7 +35,7 @@ class AllowanceController extends Controller
             'status' => 'required|in:pending,paid',
             'remarks' => 'nullable|string|max:255',
         ]);
-        $validated['supervisor_id'] = Auth::id();
+        $validated['supervisor_id'] = auth()->id();
 
         Allowance::create($validated);
         return redirect()->route('allowances.index')->with('success', 'Allowance record created successfully');
@@ -44,7 +44,7 @@ class AllowanceController extends Controller
     // Edit
     public function edit(Allowance $allowance)
     {
-        if ($allowance->supervisor_id !== auth->id()){
+        if ($allowance->supervisor_id !== auth()->id()){
             abort(403);
         }
 
@@ -75,6 +75,10 @@ class AllowanceController extends Controller
     // Destroy
     public function destroy(Allowance $allowance)
     {
+        if ($allowance->supervisor_id !== auth()->id()) {
+            abort(403);
+        }
+
         $allowance->delete();
         return redirect()->route('allowances.index')->with('success', 'Allowance deleted successfully');
     }

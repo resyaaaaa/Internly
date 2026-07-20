@@ -18,6 +18,10 @@ class TaskProgress extends Model
     {
         return $this->belongsTo(Task::class);
     }
+     public function supervisor()
+    {
+        return $this->belongsTo(User::class, 'supervisor_id');
+    }
 
 
 }

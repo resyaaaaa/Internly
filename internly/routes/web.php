@@ -54,12 +54,13 @@ Route::middleware(['auth', 'role:supervisor'])->group(function () {
     //Feedbacks
     Route::resource('feedbacks', FeedbackController::class);
     //Logbooks
-    Route::resource('logbooks', LogbookController::class);
     Route::get('/logbooks', [LogbookController::class, 'index'])->name('logbooks.index');
     Route::put('/logbooks/{logbook}', [LogbookController::class, 'update'])->name('logbooks.update');
     Route::delete('/logbooks/{logbook}', [LogbookController::class, 'destroy'])->name('logbooks.destroy');
     //Allowances
     Route::resource('allowances', AllowanceController::class);
+    //Task Progress -View only n give feedback
+    Route::get('/task-progress', [TaskProgressController::class, 'index'])->name('taskprogress.index');
 });
 
 /*
@@ -72,6 +73,8 @@ Route::middleware(['auth', 'role:intern'])->group(function () {
     Route::get('/dashboard/intern', [DashboardController::class, 'intern'])->name('dashboard.intern');
     Route::resource('task-progress', TaskProgressController::class);
     Route::resource('logbooks', LogbookController::class);
+    //Route::post('/logbooks', [LogbookController::class, 'submit'])->name('logbooks.submit');
+
     Route::get('/feedbacks/{feedback}', [FeedbackController::class, 'index'])->name('feedbacks.index');
 
 });

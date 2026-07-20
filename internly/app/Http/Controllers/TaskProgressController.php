@@ -1,15 +1,20 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\TaskProgress;
 
+use App\Models\TaskProgress;
+use App\Models\Task;
+
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class TaskProgressController extends Controller
 {
     public function index()
     {
-        $taskprogresses = TaskProgress::with('intern')->where('supervisor_id', auth()->id())
+        $taskprogresses = TaskProgress::with('task', 'intern')->whereHas('task', function($query) {
+            $query->where('supervisor_id', auth()->id());
+        })
         ->orderBy('created_at', 'desc')->paginate(10);
 
         return view('task-progress.index', compact('taskprogresses'));
@@ -18,6 +23,9 @@ class TaskProgressController extends Controller
     // Create progress
     public function create()
     {
+        $tasks = Task::where('intern_id', auth()->id())
+        ->where('status', '!=', 'completed')->get();
+
         return view('task-progress.create');
     }
 

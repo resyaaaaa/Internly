@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -21,6 +22,7 @@ class ProfileController extends Controller
         return view('profile.edit', compact('user'));
     }
 
+
     /**
      * Update user + profile
      */
@@ -30,18 +32,19 @@ class ProfileController extends Controller
 
         /*
         |-------------------------------------------------
-        | VALIDATION (COMBINED)
+        | VALIDATION
         |-------------------------------------------------
         */
         $validated = $request->validate([
-            // USER
-            'name' => ['required', 'string', 'max:255'],
+            // USER (Optional if submitted from a separate sub-form)
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
             'email' => [
+                'sometimes',
                 'required',
                 'string',
                 'email',
                 'max:255',
-                'unique:users,email,' . $user->id
+                Rule::unique('users')->ignore($user->id),
             ],
 
             // PROFILE
@@ -54,36 +57,36 @@ class ProfileController extends Controller
 
         /*
         |-------------------------------------------------
-        | UPDATE USER
+        | UPDATE USER (Only if user attributes were provided)
         |-------------------------------------------------
         */
-        $user->fill([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-        ]);
+        if (isset($validated['name']) || isset($validated['email'])) {
+            $user->fill([
+                'name' => $validated['name'] ?? $user->name,
+                'email' => $validated['email'] ?? $user->email,
+            ]);
 
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
+            if ($user->isDirty('email')) {
+                $user->email_verified_at = null;
+            }
+
+            $user->save();
         }
 
-        $user->save();
-
         /*
         |-------------------------------------------------
-        | PROFILE (AUTO CREATE SAFE)
+        | FETCH OR CREATE PROFILE
         |-------------------------------------------------
         */
-        $profile = $user->profile()->firstOrCreate([
-            'user_id' => $user->id
-        ]);
+        $profile = $user->profile()->firstOrCreate();
 
         /*
         |-------------------------------------------------
-        | PROFILE PHOTO
+        | PROFILE PHOTO MANAGEMENT
         |-------------------------------------------------
         */
         if ($request->hasFile('profile_photo')) {
-
+            // Remove old image if one exists
             if ($profile->profile_photo) {
                 Storage::disk('public')->delete($profile->profile_photo);
             }
@@ -98,10 +101,10 @@ class ProfileController extends Controller
         |-------------------------------------------------
         */
         $profile->update([
-            'phone' => $validated['phone'] ?? null,
-            'address' => $validated['address'] ?? null,
-            'course' => $validated['course'] ?? null,
-            'job_scope' => $validated['job_scope'] ?? null,
+            'phone' => $validated['phone'] ?? $profile->phone,
+            'address' => $validated['address'] ?? $profile->address,
+            'course' => $validated['course'] ?? $profile->course,
+            'job_scope' => $validated['job_scope'] ?? $profile->job_scope,
             'profile_photo' => $validated['profile_photo'] ?? $profile->profile_photo,
         ]);
 

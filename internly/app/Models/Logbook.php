@@ -22,4 +22,8 @@ class Logbook extends Model
     {
         return $this->belongsTo(User::class, 'intern_id');
     }
+     public function supervisor()
+    {
+        return $this->belongsTo(User::class, 'supervisor_id');
+    }
 }

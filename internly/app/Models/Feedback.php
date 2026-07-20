@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Feedback extends Model
 {
     protected $fillable = [
-        'task_assignment_id',
+        'task_id',
         'supervisor_id',
         'comment',
         'rating',
@@ -15,7 +15,7 @@ class Feedback extends Model
 
     public function assignment()
     {
-        return $this->belongsTo(TaskAssignment::class, 'task_assignment_id');
+        return $this->belongsTo(TaskAssignment::class, 'task_id');
     }
 
     public function supervisor()

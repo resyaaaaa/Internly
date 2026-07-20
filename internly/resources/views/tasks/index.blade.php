@@ -62,8 +62,6 @@
                             <td class="p-4 font-semibold text-[color:var(--pear)]">
                                 {{ ($task->status) }}
                             </td>
-
-
                             <td class="p-4 text-center space-x-4">
                                 <a href="{{ route('tasks.edit', $task) }}"
                                    class="text-[color:var(--indigo)] font-medium hover:underline">
@@ -85,7 +83,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4"
+                            <td colspan="8"
                                 class="p-6 text-center text-gray-500 italic">
                                 No tasks added yet.
                             </td>
